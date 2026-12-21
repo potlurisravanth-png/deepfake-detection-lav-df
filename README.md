@@ -1,7 +1,9 @@
 # Multi-Modal Deepfake Detection on LAV-DF
 
+A video-and-audio deepfake detector that reached 99.83% accuracy on 26,100 unseen LAV-DF clips.
+
 ## Abstract
-This project implements a state-of-the-art (SOTA) deepfake detection system capable of identifying highly specific "content-driven" manipulations (e.g., changing a single word in a sentence). Unlike traditional detectors that focus on visual artifacts, this model utilizes **Multi-Modal Fusion**, analyzing both **Video (Spatial-Temporal)** and **Audio (Spectral)** features simultaneously to detect lip-sync errors and modality mismatches.
+This project implements a multi-modal deepfake detection system capable of identifying highly specific "content-driven" manipulations (e.g., changing a single word in a sentence). Unlike traditional detectors that focus on visual artifacts, this model utilizes **Multi-Modal Fusion**, analyzing both **Video (Spatial-Temporal)** and **Audio (Spectral)** features simultaneously to detect lip-sync errors and modality mismatches.
 
 ## Results at a glance
 
