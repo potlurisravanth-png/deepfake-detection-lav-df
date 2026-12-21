@@ -3,6 +3,18 @@
 ## Abstract
 This project implements a state-of-the-art (SOTA) deepfake detection system capable of identifying highly specific "content-driven" manipulations (e.g., changing a single word in a sentence). Unlike traditional detectors that focus on visual artifacts, this model utilizes **Multi-Modal Fusion**, analyzing both **Video (Spatial-Temporal)** and **Audio (Spectral)** features simultaneously to detect lip-sync errors and modality mismatches.
 
+## Results at a glance
+
+| Metric | Result |
+|---|---|
+| Test accuracy | **99.83%** on **26,100** unseen clips (6,906 real, 19,194 fake); precision, recall and F1 of **1.00** for both classes |
+| Validation accuracy | **99.81%** after **3** epochs |
+| Training data | **78,703** training and **31,501** validation samples from LAV-DF |
+| Data pipeline | **50x** higher throughput from offline FFmpeg audio pre-caching and threaded OpenCV loading, keeping an NVIDIA A100 busy |
+| Compute | Early stopping at epoch **3 of 5** saved about **40%** of the planned compute (about 2 hours per epoch) |
+
+All figures come from the training and test runs recorded in [`docs/DeepFakeProject_Report.html`](docs/DeepFakeProject_Report.html).
+
 ## Methodology
 To detect sophisticated deepfakes, we employ a **Late Fusion** strategy:
 1.  **Video Branch:** Uses **R3D-18 (3D ResNet)**, pre-trained on Kinetics-400. This model understands *motion* and *time*, allowing it to detect unnatural lip movements.
@@ -12,10 +24,6 @@ To detect sophisticated deepfakes, we employ a **Late Fusion** strategy:
 ## Dataset (LAV-DF)
 The **LAV-DF** dataset contains videos that are mostly real, with only small segments (e.g., 0.5 seconds) modified. Random sampling would force the model to learn on real frames labeled as "Fake," confusing the training.
 *   **Metadata-Guided Targeted Sampling:** Our custom Dataset class reads the `fake_periods` from the metadata and forces the data loader to extract specific frames and audio segments where the manipulation occurs.
-
-## Results
-*   **High-Performance Pipeline:** Optimized data throughput by **50x** using an offline audio pre-caching strategy (FFmpeg) and threaded OpenCV loading.
-*   **Accuracy:** Achieved high validation accuracy on the LAV-DF dataset (99.81% in 3 epochs).
 
 ## How to Run
 
